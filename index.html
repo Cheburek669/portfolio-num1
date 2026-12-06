@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT-АЙдар Портфолиосы</title>
+    <style>
+        /* ==========================================
+           1. ЖАЛПЫ СТИЛЬДЕР ЖӘНЕ ПЕРЕМЕННЫЙЛАР (CSS Variables)
+           ========================================== */
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Навигация (Header) */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Секцияларға ортақ стильдер */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.25rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* ==========================================
+           2. БАСТЫ БЕТ (Hero / Intro Section)
+           ========================================== */
+        #home {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .motto-card {
+            background: var(--card-bg);
+            padding: 1.5rem 2rem;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        blockquote {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================
+           3. ӨЗЕКТІ БАҒДАРЛАМАЛАУ ТІЛДЕРІ
+           ========================================== */
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .lang-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lang-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .lang-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .lang-card-hover-content {
+            opacity: 0;
+            max-height: 0;
+            transition: var(--transition);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .lang-card:hover .lang-card-hover-content {
+            opacity: 1;
+            max-height: 200px;
+        }
+
+        /* Кесте стилі */
+        .table-container {
+            overflow-x: auto;
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+        }
+
+        /* ==========================================
+           4. БЛОГ – ПАЙДАЛЫ МАТЕРИАЛДАР
+           ========================================== */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .blog-img {
+            width: 100%;
+            height: 180px;
+            background-color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            font-weight: bold;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .blog-tag {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0.5rem 0 1.5rem 0;
+            flex-grow: 1;
+        }
+
+        /* ==========================================
+           5. МЕНІҢ ЖОБАЛАРЫМ
+           ========================================== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 200px;
+            background-color: #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 0.5rem;
+            margin: 0.5rem 0 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .tech-badge {
+            background: #e0e7ff;
+            color: #4338ca;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(37, 99, 235, 0.9);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            opacity: 0;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-overlay .btn {
+            background: white;
+            color: var(--primary-color);
+            margin-top: 1rem;
+        }
+
+        /* ==========================================
+           6. БАЙЛАНЫС (Contact & Form)
+           ========================================== */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: inherit;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .social-item:hover {
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        /* Подвал (Footer) */
+        footer {
+            background-color: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: auto;
+        }
+
+        /* ==========================================
+           7. АДАПТИВТІЛІК (Responsive Design / Media Queries)
+           ========================================== */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="logo">Portfolio</a>
+            <nav>
+                <ul>
+                    <li><a href="#home">Басты бет</a></li>
+                    <li><a href="#languages">Тілдер</a></li>
+                    <li><a href="#blog">Блог</a></li>
+                    <li><a href="#projects">Жобалар</a></li>
+                    <li><a href="#contact">Байланыс</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 1. Басты бет — Жеке философия және мотивация -->
+    <section id="home">
+        <h1 class="hero-title">Сәлем, мен — Айдармын!</h1>
+        <p class="hero-subtitle">
+            HTML & CSS әлеміне саяхатымды жақында бастадым. Заманауи, адаптивті және пайдаланушыларға ыңғайлы веб-сайттар жасауға ұмтыламын.
+        </p>
+        
+        <div class="motto-card">
+            <h3>Жеке философиям:</h3>
+            <p>«Код — бұл өнер, жай ғана символдар жиынтығы емес. Үйрен, жаса, дамы!»</p>
+        </div>
+
+        <blockquote>
+            «Заттардың қалай жұмыс істейтінін түсінудің ең жақсы жолы — оны өзің жасап шығу.» <br>
+            <strong>— Линус Торвальдс</strong>
+        </blockquote>
+
+        <a href="#projects" class="btn" style="margin-top: 2rem;">Жобаларымды қарау</a>
+    </section>
+
+    <!-- 2. Өзекті бағдарламалау тілдері -->
+    <section id="languages">
+        <h2 class="section-title">Өзекті бағдарламалау тілдері</h2>
+        
+        <div class="languages-grid">
+            <div class="lang-card">
+                <h3>JavaScript</h3>
+                <p>Веб-әзірлеудің негізгі тілі.</p>
+                <div class="lang-card-hover-content">
+                    <p><strong>Қолданылуы:</strong> Front-end, Back-end (Node.js)</p>
+                    <p><strong>Компаниялар:</strong> Google, Meta, Netflix</p>
+                </div>
+            </div>
+
+            <div class="lang-card">
+                <h3>Python</h3>
+                <p>Жасанды интелект және веб-әзірлеу.</p>
+                <div class="lang-card-hover-content">
+                    <p><strong>Қолданылуы:</strong> AI, Data Science, Django/Flask</p>
+                    <p><strong>Компаниялар:</strong> Yandex, Spotify, Instagram</p>
+                </div>
+            </div>
+
+            <div class="lang-card">
+                <h3>Java / C#</h3>
+                <p>Корпоративтік бағдарламалар мен геймдев.</p>
+                <div class="lang-card-hover-content">
+                    <p><strong>Қолданылуы:</strong> Enterprise, Android, Unity GameDev</p>
+                    <p><strong>Компаниялар:</strong> Microsoft, Amazon, Banks</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Тілдердің салыстырмалы кестесі -->
+        <h3 style="margin-bottom: 1rem; text-align: center;">Тілдердің салыстырмалы сипаттамасы</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Тіл</th>
+                        <th>Негізгі саласы</th>
+                        <th>Құрылған жылы</th>
+                        <th>Авторлары / Компания</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>JavaScript</td>
+                        <td>Web Front-end/Back-end</td>
+                        <td>1995</td>
+                        <td>Брендан Эйк (Netscape)</td>
+                    </tr>
+                    <tr>
+                        <td>Python</td>
+                        <td>Data Science, Web, AI</td>
+                        <td>1991</td>
+                        <td>Гвидо ван Россум</td>
+                    </tr>
+                    <tr>
+                        <td>Go (Golang)</td>
+                        <td>Cloud Services, Microservices</td>
+                        <td>2009</td>
+                        <td>Google</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+     
+    <section id="blog">
+        <h2 class="section-title">Блог & Ресурстар</h2>
+
+        <div class="blog-grid">
+            <article class="blog-card">
+                <div class="blog-img"> <img src="img/project4.jpeg" alt="Кітап суреті"> </div>
+                <div class="blog-content">
+                    <span class="blog-tag">Кітаптар</span>
+                    <h3>Атомные привычки</h3>
+                    <p>Джеймс Клирдің «Атомдық әдеттер» (Atomic Habits) атты бестселлер кітабы оқырмандарға жаман әдеттерден арылуды және жаңа әдеттерді қалыптастыруды үйретеді.</p>
+                    <a href="#" class="btn">Толығырақ</a>
+                </div>
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-img"> <img src="img/project3.jpg" alt="Курстар"> </div>
+                <div class="blog-content">
+                    <span class="blog-tag">Курстар</span>
+                    <h3>HTML/CSS бойынша  практикумдар</h3>
+                    <p>Веб-верстка негіздерін меңгеруге мүмкіндік беретін үздік онлайн платформалар тізімі.</p>
+                    <a href="https://www.google.com/goto?url=CAESSgHrOzAVeMUuOdQpHX6VkNwBBf-NZRlQ3wyqf7N9mRM_KcyZugpw-wpx14xKheanCpYhEn19g65b-XYNaoh5mQHCE_3WGHCW_U3j" class="btn">Толығырақ</a>
+                </div>
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-img"> <img src="img/project5.png" alt="YouTube суреті"> </div>
+                <div class="blog-content">
+                    <span class="blog-tag">YouTube</span>
+                    <h3>Үздік IT арналар</h3>
+                    <p>Пайдалы әрі түсінікті мазмұны бар, жоғары бағаланған YouTube арналары.</p>
+                    <a href="#" class="btn">Толығырақ</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- 4. Менің жобаларым -->
+    <section id="projects">
+        <h2 class="section-title">Менің жобаларым</h2>
+
+        <div class="projects-grid">
+            <!-- Жоба 1 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="img/project1.png.png" alt="Лендинг Беті" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="project-info">
+                    <h3>Өнімді таныстыру лендингі</h3>
+                    <div class="project-tech">
+                        <span class="tech-badge">FIGMA</span>
+                        <span class="tech-badge">FIGMA AI</span>
+                        
+                    </div>
+                    <p>Оқу барысында Figma макетінен жиналған, толық адаптивті промо-страница.</p>
+                </div>
+                <div class="project-overlay">
+                    <h3>Лендинг Беті</h3>
+                    <p>Негізгі қиындық: Адаптивті навигация жасау. Респонсив дизайн арқылы шешілді.</p>
+                    <a href="#" class="btn">GitHub / Демо</a>
+                </div>
+            </div>
+
+            <!-- Жоба 2 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="img/фото.png" alt="readlog" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="project-info">
+                    <h3>READLOG</h3>
+                    <div class="project-tech">
+                        <span class="tech-badge">CSS Grid</span>
+                        <span class="tech-badge">HTML Forms</span>
+                    </div>
+                    <p>сіздің жеке кітапханаңыз</p>
+                </div>
+                <div class="project-overlay">
+                    <h3>readlog</h3>
+                    <p>CSS Grid көмегімен торлы құрылым жасалды.</p>
+                    <a href="https://cheburek669.github.io/readlog/" class="btn">GitHub / Демо</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Байланыс -->
+    <section id="contact">
+        <h2 class="section-title">Кері байланыс</h2>
+
+        <div class="contact-container">
+            <!-- Кері байланыс формасы -->
+            <form class="contact-form" action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Атыңыз:</label>
+                    <input type="text" id="name" name="name" placeholder="Атыңызды енгізіңіз" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email поштаңыз:</label>
+                    <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Хабарламаңыз:</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Жобаңыз немесе ұсынысыңыз туралы жазыңыз..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn">Жіберу</button>
+            </form>
+
+            <!-- Әлеуметтік желілер мен ақпарат -->
+            <div>
+                <h3>Байланыс ақпараты</h3>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">
+                    Сурақтарыңыз болса немесе бірге жоба жасағыңыз келсе, маған жазыңыз!
+                </p>
+
+                <div class="social-links">
+                    <a href="https://github.com" target="_blank" class="social-item">
+                        📡 GitHub: github.com/student-profile
+                    </a>
+                    <a href="https://t.me" target="_blank" class="social-item">
+                        ✈️ Telegram: @chebrk
+                    </a>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <p>&copy; 2026 Студенттік Портфолио Жобасы. HTML & CSS оқу модулі аясында жасалған.</p>
+    </footer>
+
+</body>
+</html>
